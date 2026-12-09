@@ -3,6 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MiniBank.Infrastructure.Identity;
 using MiniBank.Infrastructure.Persistence;
+using MiniBank.Application.Interface;
+using MiniBank.Infrastructure.Repositories;
+using MiniBank.Application.Services;
+
+
 
 namespace MiniBank.Infrastructure;
 
@@ -34,6 +39,9 @@ public static class DependencyInjection
                 options.LoginPath = "/Account/Login";
                 options.AccessDeniedPath = "/Account/AccessDenied"; 
             });
+
+        services.AddScoped<IAccountRepository, AccountRepository>();
+        services.AddScoped<IAccountService,AccountService>();
 
         return services;
 

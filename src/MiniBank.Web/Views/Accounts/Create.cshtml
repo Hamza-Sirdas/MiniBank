@@ -1,0 +1,45 @@
+﻿@model MiniBank.Web.Models.CreateAccountViewModel
+@using MiniBank.Domain.Enums
+
+@{
+    ViewData["Title"] = "Yeni Hesap Aç";
+}
+
+<h2>Yeni Banka Hesabı Aç</h2>
+
+<form asp-controller="Accounts"
+      asp-action="Create"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Currency"
+               class="form-label">
+            Para Birimi
+        </label>
+
+        <select asp-for="Currency"
+                asp-items="Html.GetEnumSelectList<Currency>()"
+                class="form-select">
+
+            <option value="">Para birimi seçiniz</option>
+
+        </select>
+
+        <span asp-validation-for="Currency"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Hesap Aç
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
